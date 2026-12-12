@@ -4,11 +4,15 @@
   "title": "Our Year in Review",
   "subtitle": "Warmest wishes for a joyful Christmas and a bright New Year",
   "introHeading": "Dear Friends & Family,",
-  "introText": "Another year has flown by! Grab a mince pie and a warm drink, and take a scroll through the highlights, adventures, and everyday moments that made 2026 special for us.",
+  "introText": "Another year has flown by. Grab a mince pie and a warm drink, and take a scroll through the highlights, adventures, and everyday moments that made 2026 special for us.",
   "signOffHeading": "Merry Christmas & Happy New Year",
   "signOffText": "Sending all our love from our home to yours. We hope to see you soon in 2027!",
   "signOffSignature": "With love, Tim & Family",
-  "heroPhoto": null,
+  "heroPhoto": {
+    "id": "a2ae445921",
+    "src": "photos/hero/IMG-20261023-WA0005.jpg",
+    "caption": ""
+  },
   "months": [
     {
       "id": "01-january",
@@ -18,7 +22,58 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "51956dec61",
+          "src": "photos/01-january/IMG-20260103-WA0002.jpg",
+          "caption": ""
+        },
+        {
+          "id": "f1d89d8f0a",
+          "src": "photos/01-january/IMG-20260125-WA0006.jpg",
+          "caption": ""
+        },
+        {
+          "id": "f06fd3d90f",
+          "src": "photos/01-january/IMG-20260129-WA0012.jpg",
+          "caption": ""
+        },
+        {
+          "id": "33ba020bcf",
+          "src": "photos/01-january/IMG-20260131-WA0004.jpg",
+          "caption": ""
+        },
+        {
+          "id": "d22eb1b4ff",
+          "src": "photos/01-january/PXL_20260101_125630076.jpg",
+          "caption": ""
+        },
+        {
+          "id": "75e6955fe2",
+          "src": "photos/01-january/PXL_20260101_125741407.jpg",
+          "caption": ""
+        },
+        {
+          "id": "12e75fea86",
+          "src": "photos/01-january/PXL_20260107_152658826.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "c79356421a",
+          "src": "photos/01-january/PXL_20260120_151332746.NIGHT.jpg",
+          "caption": ""
+        },
+        {
+          "id": "978b136c24",
+          "src": "photos/01-january/PXL_20260122_190132447.jpg",
+          "caption": ""
+        },
+        {
+          "id": "15e3e83197",
+          "src": "photos/01-january/PXL_20260124_185408923.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "02-february",
@@ -28,7 +83,48 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "acbe238ffc",
+          "src": "photos/02-february/IMG-20260209-WA0001.jpg",
+          "caption": ""
+        },
+        {
+          "id": "708db5700e",
+          "src": "photos/02-february/IMG-20260210-WA0002.jpg",
+          "caption": ""
+        },
+        {
+          "id": "de47434681",
+          "src": "photos/02-february/IMG-20260214-WA0000.jpg",
+          "caption": ""
+        },
+        {
+          "id": "92e5cb2402",
+          "src": "photos/02-february/PXL_20260220_164313907.jpg",
+          "caption": ""
+        },
+        {
+          "id": "7d6beedb15",
+          "src": "photos/02-february/PXL_20260221_120346085.jpg",
+          "caption": ""
+        },
+        {
+          "id": "374bda218d",
+          "src": "photos/02-february/PXL_20260222_111120633.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "4d78a5122e",
+          "src": "photos/02-february/PXL_20260222_145245737.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "0bc459e8e7",
+          "src": "photos/02-february/PXL_20260227_085815765.MP.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "03-march",
@@ -38,7 +134,33 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "68c21365eb",
+          "src": "photos/03-march/IMG-20260330-WA0004.jpeg",
+          "caption": ""
+        },
+        {
+          "id": "4ad09b3597",
+          "src": "photos/03-march/PXL_20260319_195034335.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "dd92872eab",
+          "src": "photos/03-march/PXL_20260320_103447056.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "e870ba2adf",
+          "src": "photos/03-march/PXL_20260320_191601871.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "7454c73ff5",
+          "src": "photos/03-march/PXL_20260322_131050818.MP.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "04-april",
@@ -48,7 +170,68 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "b20a4ed0cc",
+          "src": "photos/04-april/PXL_20260413_173849425.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "f884467b64",
+          "src": "photos/04-april/IMG_3349.jpeg",
+          "caption": ""
+        },
+        {
+          "id": "cd68e62733",
+          "src": "photos/04-april/PXL_20260413_173850804.jpg",
+          "caption": ""
+        },
+        {
+          "id": "0b3a28f7ea",
+          "src": "photos/04-april/IMG_3501.jpeg",
+          "caption": ""
+        },
+        {
+          "id": "1ae7d44f36",
+          "src": "photos/04-april/PXL_20260412_123505371.jpg",
+          "caption": ""
+        },
+        {
+          "id": "d7351203f3",
+          "src": "photos/04-april/PXL_20260412_081659346.jpg",
+          "caption": ""
+        },
+        {
+          "id": "71820723e7",
+          "src": "photos/04-april/IMG_3801.jpeg",
+          "caption": ""
+        },
+        {
+          "id": "717352de42",
+          "src": "photos/04-april/IMG-20260411-WA0008.jpg",
+          "caption": ""
+        },
+        {
+          "id": "4f00532f4a",
+          "src": "photos/04-april/PXL_20260414_092932400.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "8d47eaa785",
+          "src": "photos/04-april/IMG_3763.jpeg",
+          "caption": ""
+        },
+        {
+          "id": "fe431c7bcb",
+          "src": "photos/04-april/IMG_3291.jpeg",
+          "caption": ""
+        },
+        {
+          "id": "f962713947",
+          "src": "photos/04-april/IMG-20260408-WA0012.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "05-may",
@@ -58,7 +241,68 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "b22271401e",
+          "src": "photos/05-may/IMG-20260516-WA0003.jpg",
+          "caption": ""
+        },
+        {
+          "id": "c696a7123e",
+          "src": "photos/05-may/IMG-20260527-WA0005.jpg",
+          "caption": ""
+        },
+        {
+          "id": "e9d0471cf5",
+          "src": "photos/05-may/IMG-20260527-WA0008.jpg",
+          "caption": ""
+        },
+        {
+          "id": "5d4e25eecc",
+          "src": "photos/05-may/IMG-20260528-WA0003.jpg",
+          "caption": ""
+        },
+        {
+          "id": "0876620d54",
+          "src": "photos/05-may/IMG-20260528-WA0011.jpg",
+          "caption": ""
+        },
+        {
+          "id": "5a46adb551",
+          "src": "photos/05-may/IMG-20260530-WA0012.jpg",
+          "caption": ""
+        },
+        {
+          "id": "8792adb11b",
+          "src": "photos/05-may/IMG-20260530-WA0013.jpg",
+          "caption": ""
+        },
+        {
+          "id": "2e718eac4e",
+          "src": "photos/05-may/IMG-20260530-WA0014.jpg",
+          "caption": ""
+        },
+        {
+          "id": "1512354433",
+          "src": "photos/05-may/IMG-20260530-WA0017.jpg",
+          "caption": ""
+        },
+        {
+          "id": "197ef0842a",
+          "src": "photos/05-may/PXL_20260529_135026713.jpg",
+          "caption": ""
+        },
+        {
+          "id": "d631ea74da",
+          "src": "photos/05-may/PXL_20260529_144916836.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "6cd225bfc3",
+          "src": "photos/05-may/PXL_20260529_162600670.MP.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "06-june",
@@ -68,7 +312,48 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "785af15513",
+          "src": "photos/06-june/IMG_20260618_194352.jpg",
+          "caption": ""
+        },
+        {
+          "id": "1aa986e4dd",
+          "src": "photos/06-june/IMG_20260618_194403.jpg",
+          "caption": ""
+        },
+        {
+          "id": "c51c64a990",
+          "src": "photos/06-june/IMG-20260622-WA0010.jpg",
+          "caption": ""
+        },
+        {
+          "id": "5f699bb353",
+          "src": "photos/06-june/PXL_20260602_202543638.NIGHT.jpg",
+          "caption": ""
+        },
+        {
+          "id": "8915a8c43f",
+          "src": "photos/06-june/PXL_20260604_033251683.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "8f058e588f",
+          "src": "photos/06-june/PXL_20260604_135317053.jpg",
+          "caption": ""
+        },
+        {
+          "id": "078f8092eb",
+          "src": "photos/06-june/PXL_20260620_165340802.jpg",
+          "caption": ""
+        },
+        {
+          "id": "3a378fa74a",
+          "src": "photos/06-june/PXL_20260620_165928198.MP.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "07-july",
@@ -78,7 +363,53 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "ef0472b058",
+          "src": "photos/07-july/IMG-20260715-WA0008.jpg",
+          "caption": ""
+        },
+        {
+          "id": "0618b2b0c6",
+          "src": "photos/07-july/IMG-20260717-WA0006.jpg",
+          "caption": ""
+        },
+        {
+          "id": "cfc96e5a0e",
+          "src": "photos/07-july/IMG-20260717-WA0007.jpg",
+          "caption": ""
+        },
+        {
+          "id": "1bc67396da",
+          "src": "photos/07-july/IMG-20260718-WA0026.jpg",
+          "caption": ""
+        },
+        {
+          "id": "5a01947c45",
+          "src": "photos/07-july/IMG-20260719-WA0003.jpg",
+          "caption": ""
+        },
+        {
+          "id": "f3eb08ff32",
+          "src": "photos/07-july/IMG-20260719-WA0007.jpeg",
+          "caption": ""
+        },
+        {
+          "id": "faa3dba405",
+          "src": "photos/07-july/IMG-20260721-WA0002.jpg",
+          "caption": ""
+        },
+        {
+          "id": "7da3c2c7fe",
+          "src": "photos/07-july/PXL_20260719_124614688.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "28d802d7de",
+          "src": "photos/07-july/PXL_20260721_100707544.MP.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "08-august",
@@ -88,7 +419,68 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "ed54a2bc2b",
+          "src": "photos/08-august/IMG-20260830-WA0028.jpg",
+          "caption": ""
+        },
+        {
+          "id": "f74e8c05a9",
+          "src": "photos/08-august/PXL_20260806_132653581.jpg",
+          "caption": ""
+        },
+        {
+          "id": "f0aca8a2e8",
+          "src": "photos/08-august/PXL_20260806_154701167.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "3fc71f3150",
+          "src": "photos/08-august/PXL_20260809_090935936.jpg",
+          "caption": ""
+        },
+        {
+          "id": "df84b687b6",
+          "src": "photos/08-august/PXL_20260814_152859485.PORTRAIT.jpg",
+          "caption": ""
+        },
+        {
+          "id": "a12be894e0",
+          "src": "photos/08-august/PXL_20260815_090257151.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "339dc9b064",
+          "src": "photos/08-august/PXL_20260815_152447392.jpg",
+          "caption": ""
+        },
+        {
+          "id": "e366bfcb8b",
+          "src": "photos/08-august/PXL_20260815_161527381.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "c8405c6940",
+          "src": "photos/08-august/PXL_20260815_170959984.MP-2.jpg",
+          "caption": ""
+        },
+        {
+          "id": "2eaf926890",
+          "src": "photos/08-august/PXL_20260828_161139324.jpg",
+          "caption": ""
+        },
+        {
+          "id": "5a66c2deb0",
+          "src": "photos/08-august/PXL_20260829_141056952.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "d67f789fe5",
+          "src": "photos/08-august/PXL_20260830_143235975.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "09-september",
@@ -98,7 +490,33 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "2adf7c8e69",
+          "src": "photos/09-september/IMG-20260930-WA0003.jpg",
+          "caption": ""
+        },
+        {
+          "id": "f0e80abd6a",
+          "src": "photos/09-september/PXL_20260904_161248852.jpg",
+          "caption": ""
+        },
+        {
+          "id": "cc355565b9",
+          "src": "photos/09-september/PXL_20260911_202724887.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "76c936bd5b",
+          "src": "photos/09-september/PXL_20260919_101754092.jpg",
+          "caption": ""
+        },
+        {
+          "id": "3b241af25b",
+          "src": "photos/09-september/PXL_20260919_102224597.PORTRAIT-2.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "10-october",
@@ -108,7 +526,63 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "68fcb4083d",
+          "src": "photos/10-october/IMG-20261029-WA0015.jpg",
+          "caption": ""
+        },
+        {
+          "id": "4f91783b4b",
+          "src": "photos/10-october/PXL_20261030_112434207.jpg",
+          "caption": ""
+        },
+        {
+          "id": "6848962335",
+          "src": "photos/10-october/IMG-20261023-WA0005.jpg",
+          "caption": ""
+        },
+        {
+          "id": "dc59ee6dcc",
+          "src": "photos/10-october/IMG-20261026-WA0007.jpg",
+          "caption": ""
+        },
+        {
+          "id": "faf0a8df8e",
+          "src": "photos/10-october/IMG-20261026-WA0009.jpg",
+          "caption": ""
+        },
+        {
+          "id": "dad3f97515",
+          "src": "photos/10-october/PXL_20261023_144222164.jpg",
+          "caption": ""
+        },
+        {
+          "id": "d7f7739ed3",
+          "src": "photos/10-october/PXL_20261023_155803263.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "c8a6426592",
+          "src": "photos/10-october/PXL_20261025_191310414.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "da321bf1c1",
+          "src": "photos/10-october/PXL_20261026_163246253.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "e5152afb4d",
+          "src": "photos/10-october/PXL_20261027_193103851.jpg",
+          "caption": ""
+        },
+        {
+          "id": "b080564581",
+          "src": "photos/10-october/PXL_20261030_092228924.MP.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "11-november",
@@ -118,7 +592,28 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "c724f48242",
+          "src": "photos/11-november/IMG_0007.jpg",
+          "caption": ""
+        },
+        {
+          "id": "6571e8adbe",
+          "src": "photos/11-november/IMG_0014.jpg",
+          "caption": ""
+        },
+        {
+          "id": "6aa00814da",
+          "src": "photos/11-november/PXL_20261106_080332889.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "3d4facd3cb",
+          "src": "photos/11-november/PXL_20261121_163913967.MP.jpg",
+          "caption": ""
+        }
+      ]
     },
     {
       "id": "12-december",
@@ -128,7 +623,28 @@
       "headline": "",
       "location": "",
       "story": "",
-      "photos": []
+      "photos": [
+        {
+          "id": "091c6f34a7",
+          "src": "photos/12-december/PXL_20261210_204830545.MP.jpg",
+          "caption": ""
+        },
+        {
+          "id": "aafb231d75",
+          "src": "photos/12-december/IMG_0068.jpg",
+          "caption": ""
+        },
+        {
+          "id": "2e97ec5551",
+          "src": "photos/12-december/IMG_0067.jpg",
+          "caption": ""
+        },
+        {
+          "id": "07494c4d98",
+          "src": "photos/12-december/IMG_0061.jpg",
+          "caption": ""
+        }
+      ]
     }
   ]
 }
