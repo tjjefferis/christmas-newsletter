@@ -1,0 +1,1265 @@
+/* ==========================================================================
+   Christmas Newsletter — Warm Classic Editorial Theme
+   Archival cream paper, holly evergreen, cranberry crimson, antique gold
+   ========================================================================== */
+
+:root {
+  --bg-cream: #faf6ee;
+  --bg-paper: #fffdf9;
+  --bg-warm-tint: #f3ece0;
+  --evergreen: #18392b;
+  --evergreen-deep: #11291f;
+  --evergreen-soft: #244f3d;
+  --cranberry: #8e2424;
+  --cranberry-hover: #731b1b;
+  --gold: #c59b43;
+  --gold-soft: rgba(197, 155, 67, 0.28);
+  --gold-border: rgba(197, 155, 67, 0.48);
+  --ink: #2a2622;
+  --ink-muted: #655d53;
+  --ink-light: #8c8276;
+  --border-subtle: #e5dccd;
+  --shadow-soft: 0 10px 32px rgba(24, 57, 43, 0.06);
+  --shadow-card: 0 12px 28px rgba(42, 38, 34, 0.08);
+  --shadow-photo: 0 6px 20px rgba(42, 38, 34, 0.11);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --studio-bar-height: 0px;
+}
+
+body.has-studio-bar {
+  --studio-bar-height: 58px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--studio-bar-height) + 74px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(rgba(197, 155, 67, 0.09) 1px, transparent 1px),
+    linear-gradient(180deg, #f8f3e9 0%, #faf6ee 35%, #f6efe2 100%);
+  background-size: 26px 26px, 100% 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Snowfall Canvas */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.4s ease;
+}
+
+body.snow-off #snow-canvas {
+  opacity: 0;
+}
+
+/* Snow Toggle Pill */
+.snow-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--evergreen);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.snow-toggle:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.snow-toggle[aria-pressed="false"] {
+  opacity: 0.65;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Local Studio Control Bar (Localhost Only)
+   ========================================================================== */
+.studio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--evergreen-deep);
+  color: #faf6ee;
+  border-bottom: 1px solid rgba(197, 155, 67, 0.45);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-ui);
+}
+
+.studio-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.studio-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+  flex-shrink: 0;
+}
+
+.studio-dot.unsaved {
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28);
+}
+
+.studio-dot.saving {
+  background: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.28);
+}
+
+.studio-label {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f6e7c4;
+}
+
+.studio-status {
+  color: rgba(250, 246, 238, 0.8);
+  font-size: 12px;
+}
+
+.studio-progress {
+  color: rgba(246, 231, 196, 0.72);
+  font-size: 12px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.studio-mode-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: rgba(250, 246, 238, 0.78);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn.active {
+  background: #faf6ee;
+  color: var(--evergreen-deep);
+}
+
+.studio-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #faf6ee;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.studio-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(197, 155, 67, 0.6);
+}
+
+.studio-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.studio-btn-primary {
+  background: var(--cranberry);
+  border-color: rgba(246, 231, 196, 0.35);
+  color: #fffdf9;
+  padding: 7px 15px;
+}
+
+.studio-btn-primary:hover:not(:disabled) {
+  background: #a42b2b;
+  border-color: var(--gold);
+}
+
+/* ==========================================================================
+   Editorial Masthead / Cover
+   ========================================================================== */
+.masthead {
+  background: linear-gradient(170deg, #153326 0%, #1d4433 65%, #163628 100%);
+  color: #faf6ee;
+  padding: 36px 20px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(197, 155, 67, 0.16) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.masthead-frame {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  border: 1px solid rgba(197, 155, 67, 0.5);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.masthead-inner {
+  border: 1px solid rgba(197, 155, 67, 0.28);
+  padding: 44px 36px 40px;
+  text-align: center;
+  background: rgba(17, 41, 31, 0.24);
+}
+
+.masthead-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.ornament-line {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.edition-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e6cb8e;
+}
+
+.wax-seal {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ae3232 0%, #8e2424 58%, #691717 100%);
+  border: 2px solid #d4af5e;
+  box-shadow:
+    inset 0 0 0 3px rgba(250, 246, 238, 0.18),
+    0 6px 18px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #faf6ee;
+}
+
+.masthead-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  color: #fffdf9;
+}
+
+.masthead-subtitle {
+  margin: 14px auto 0;
+  max-width: 640px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-weight: 400;
+  color: rgba(250, 246, 238, 0.88);
+  line-height: 1.4;
+}
+
+/* Hero Cover Photo */
+.hero-photo-section {
+  margin: 34px auto 0;
+  max-width: 740px;
+}
+
+.hero-photo-frame {
+  background: #fffdf9;
+  padding: 12px 12px 14px;
+  border-radius: 4px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+  position: relative;
+}
+
+.hero-photo-frame img {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 2px;
+  cursor: zoom-in;
+}
+
+.hero-photo-caption {
+  margin: 10px 6px 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.hero-dropzone {
+  margin: 24px auto 0;
+  border: 1.5px dashed rgba(230, 203, 142, 0.52);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  background: rgba(255, 253, 249, 0.06);
+  color: rgba(250, 246, 238, 0.88);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-dropzone:hover,
+.hero-dropzone.drag-over {
+  background: rgba(255, 253, 249, 0.13);
+  border-color: #e6cb8e;
+}
+
+.hero-photo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Intro Letter inside Masthead */
+.intro-letter {
+  margin: 34px auto 0;
+  max-width: 680px;
+}
+
+.holly-divider {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.intro-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: #f4dfae;
+}
+
+.intro-text p {
+  margin: 0 0 12px;
+  font-size: 1.03rem;
+  line-height: 1.8;
+  color: rgba(250, 246, 238, 0.92);
+}
+
+.intro-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Sticky 12-Month Navigation Ribbon
+   ========================================================================== */
+.month-ribbon {
+  position: sticky;
+  top: var(--studio-bar-height);
+  z-index: 80;
+  background: rgba(250, 246, 238, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 16px rgba(24, 57, 43, 0.05);
+}
+
+.month-ribbon-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.month-ribbon-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.month-pill {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 13px 6px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--evergreen);
+  border: 1px solid transparent;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.month-pill:hover {
+  background: rgba(24, 57, 43, 0.07);
+}
+
+.month-pill.active {
+  background: var(--evergreen);
+  color: #faf6ee;
+  border-color: var(--evergreen);
+}
+
+.month-pill.empty-visitor {
+  color: var(--ink-light);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.month-pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.month-pill.has-content .month-pill-dot {
+  opacity: 1;
+}
+
+.month-pill.active .month-pill-dot {
+  background: #f4dfae;
+}
+
+/* ==========================================================================
+   Main Newsletter & Month Chapter Cards
+   ========================================================================== */
+.newsletter-main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 46px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.empty-newsletter-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 56px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-newsletter-card h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--evergreen);
+}
+
+.empty-newsletter-card p {
+  margin: 0 auto;
+  max-width: 520px;
+  color: var(--ink-muted);
+}
+
+.month-chapter {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 40px 44px 44px;
+  position: relative;
+  transition: box-shadow 0.25s ease;
+}
+
+.month-chapter::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px solid rgba(197, 155, 67, 0.18);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.month-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.month-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.month-index {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cranberry);
+}
+
+.month-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--evergreen);
+}
+
+.month-headline {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+.month-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--bg-warm-tint);
+  border: 1px solid var(--gold-soft);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--evergreen);
+  letter-spacing: 0.03em;
+}
+
+/* Story Copy with Editorial Drop Cap */
+.month-story {
+  max-width: 72ch;
+  color: var(--ink);
+  font-size: 1.04rem;
+  line-height: 1.85;
+}
+
+.month-story p {
+  margin: 0 0 16px;
+}
+
+.month-story p:last-child {
+  margin-bottom: 0;
+}
+
+.month-story p:first-child::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.6rem;
+  line-height: 0.82;
+  padding-right: 10px;
+  padding-top: 5px;
+  font-weight: 600;
+  color: var(--cranberry);
+}
+
+/* ==========================================================================
+   Adaptive Photo Galleries (Scrapbook / Editorial Frames)
+   ========================================================================== */
+.photo-gallery {
+  margin-top: 28px;
+  display: grid;
+  gap: 20px;
+}
+
+.photo-gallery.count-1 {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+}
+
+.photo-gallery.count-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-gallery.count-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-gallery.count-3 .photo-card:first-child {
+  grid-column: span 2;
+}
+
+.photo-gallery.count-many {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.photo-card {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #e9e1d4;
+  border-radius: 6px;
+  padding: 10px 10px 12px;
+  box-shadow: var(--shadow-photo);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(24, 57, 43, 0.14);
+}
+
+.photo-thumb-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f2ece2;
+  aspect-ratio: 4 / 3;
+}
+
+.photo-gallery.count-1 .photo-thumb-wrap {
+  aspect-ratio: 16 / 10;
+}
+
+.photo-gallery.count-3 .photo-card:first-child .photo-thumb-wrap {
+  aspect-ratio: 16 / 9;
+}
+
+.photo-thumb-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.35s ease;
+}
+
+.photo-card:hover .photo-thumb-wrap img {
+  transform: scale(1.025);
+}
+
+.photo-caption {
+  margin: 10px 4px 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Inline Editor Controls (Studio Edit Mode Only)
+   ========================================================================== */
+.editor-panel {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 249, 0.96);
+  color: var(--ink);
+  border: 1px solid var(--gold-border);
+  text-align: left;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  font-family: var(--font-ui);
+}
+
+.editor-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.editor-grid-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.6fr;
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-group span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--evergreen);
+}
+
+.field-group input[type="text"],
+.field-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9cebc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-group input[type="text"]:focus,
+.field-group textarea:focus {
+  outline: none;
+  border-color: var(--evergreen);
+  box-shadow: 0 0 0 3px rgba(24, 57, 43, 0.12);
+}
+
+.field-group textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+/* Month Editor Sub-Controls */
+.month-edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.month-edit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-btn {
+  border: 1px solid #d8ccba;
+  background: #fffdf9;
+  color: var(--evergreen);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mini-btn:hover {
+  background: var(--bg-warm-tint);
+  border-color: var(--gold);
+}
+
+.mini-btn.danger {
+  color: var(--cranberry);
+  border-color: rgba(142, 36, 36, 0.3);
+}
+
+.mini-btn.danger:hover {
+  background: rgba(142, 36, 36, 0.08);
+}
+
+/* Photo Dropzone */
+.photo-dropzone {
+  margin-top: 18px;
+  border: 1.5px dashed var(--gold-border);
+  border-radius: var(--radius-md);
+  background: #faf6ee;
+  padding: 20px 18px;
+  text-align: center;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.photo-dropzone:hover,
+.photo-dropzone.drag-over {
+  background: #f4ecdd;
+  border-color: var(--evergreen);
+}
+
+.photo-dropzone-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--evergreen);
+}
+
+.photo-dropzone-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Photo Card Edit Overlay & Caption Input */
+.photo-edit-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  z-index: 4;
+}
+
+.photo-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(24, 57, 43, 0.84);
+  color: #fffdf9;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.photo-icon-btn:hover {
+  background: var(--evergreen-deep);
+}
+
+.photo-icon-btn.delete:hover {
+  background: var(--cranberry);
+}
+
+.photo-caption-input {
+  margin-top: 9px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #e2d8c7;
+  border-radius: 6px;
+  background: #fcfaf5;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.photo-caption-input:focus {
+  outline: none;
+  border-color: var(--evergreen);
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   Closing Sign-Off & Footer
+   ========================================================================== */
+.signoff-section {
+  max-width: 1020px;
+  margin: 44px auto 0;
+  padding: 0 20px;
+}
+
+.signoff-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #f7f0e2 100%);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 46px 36px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.signoff-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+  font-weight: 600;
+  color: var(--evergreen);
+}
+
+.signoff-text p {
+  margin: 0 auto 10px;
+  max-width: 580px;
+  color: var(--ink-muted);
+  font-size: 1.04rem;
+}
+
+.signoff-signature {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--cranberry);
+}
+
+.site-footer {
+  max-width: 1020px;
+  margin: 30px auto 0;
+  padding: 18px 20px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--ink-light);
+}
+
+.back-to-top {
+  color: var(--evergreen);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-to-top:hover {
+  color: var(--cranberry);
+}
+
+/* ==========================================================================
+   Full-Screen Photo Lightbox
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(14, 24, 19, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 64px;
+}
+
+.lightbox-figure {
+  margin: 0;
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  border: 6px solid #fffdf9;
+}
+
+.lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  color: #faf6ee;
+}
+
+.lightbox-month {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e6cb8e;
+}
+
+.lightbox-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: #fffdf9;
+}
+
+.lightbox-counter {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: rgba(250, 246, 238, 0.65);
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fffdf9;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lightbox-close {
+  top: 20px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 62px;
+  border-radius: 10px;
+  font-size: 32px;
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background: var(--evergreen-deep);
+  color: #faf6ee;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  max-width: 90vw;
+  text-align: center;
+  animation: toast-in 0.22s ease;
+}
+
+.toast.error {
+  background: #6f1919;
+  border-color: #f3b5b5;
+}
+
+.toast a {
+  color: #f4dfae;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 780px) {
+  .masthead-inner {
+    padding: 32px 20px 28px;
+  }
+
+  .month-chapter {
+    padding: 26px 20px 30px;
+  }
+
+  .editor-grid-2,
+  .editor-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-gallery.count-2,
+  .photo-gallery.count-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-gallery.count-3 .photo-card:first-child {
+    grid-column: span 1;
+  }
+
+  .lightbox {
+    padding: 18px 14px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 48px;
+    font-size: 26px;
+  }
+
+  .month-ribbon-inner {
+    justify-content: flex-start;
+  }
+
+  .studio-progress {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Print / Save-as-PDF Styles
+   ========================================================================== */
+@media print {
+  #snow-canvas,
+  .snow-toggle,
+  .studio-bar,
+  .month-ribbon,
+  .back-to-top,
+  .lightbox,
+  .toast-container {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .masthead {
+    background: #18392b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .month-chapter,
+  .signoff-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border-color: #cccccc;
+  }
+}

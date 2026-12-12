@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Newsletter 2026</title>
+  <meta name="description" content="Our annual Christmas Newsletter — photos and stories from every month of the year." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238E2424' stroke='%23C59B43' stroke-width='3'/%3E%3Cpath d='M32 13l4.2 12.6L49 26l-10.3 7.8L42.5 47 32 39.2 21.5 47l3.8-13.2L15 26l12.8-.4z' fill='%23FAF6EE'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Falling Snow Layer -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Local Studio Control Bar (Hidden automatically on public GitHub Pages) -->
+  <aside id="studio-bar" class="studio-bar hidden" aria-label="Newsletter Studio Controls">
+    <div class="studio-bar-inner">
+      <div class="studio-brand">
+        <span class="studio-dot" id="studio-status-dot"></span>
+        <span class="studio-label">Newsletter Studio</span>
+        <span class="studio-status" id="studio-save-status">Saved</span>
+        <span class="studio-progress" id="studio-progress"></span>
+      </div>
+
+      <div class="studio-actions">
+        <div class="studio-mode-toggle" role="group" aria-label="View mode">
+          <button type="button" id="btn-mode-edit" class="mode-btn active">Edit</button>
+          <button type="button" id="btn-mode-preview" class="mode-btn">Visitor Preview</button>
+        </div>
+
+        <button type="button" id="btn-sync-folders" class="studio-btn" title="Scan photos/ folders for newly added files">
+          Sync Folders
+        </button>
+
+        <button type="button" id="btn-open-photos" class="studio-btn" title="Open photos folder in Finder">
+          Photos Folder
+        </button>
+
+        <button type="button" id="btn-copy-link" class="studio-btn hidden" title="Copy public share link">
+          Copy Share Link
+        </button>
+
+        <button type="button" id="btn-publish" class="studio-btn studio-btn-primary">
+          Publish to GitHub
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Snow Toggle -->
+  <button
+    type="button"
+    id="btn-snow-toggle"
+    class="snow-toggle"
+    aria-pressed="true"
+    title="Toggle gentle snowfall"
+  >
+    <span class="snow-icon" aria-hidden="true">❄</span>
+    <span class="snow-text">Snow</span>
+  </button>
+
+  <!-- Editorial Masthead / Cover -->
+  <header class="masthead" id="top">
+    <div class="masthead-frame">
+      <div class="masthead-inner">
+        <div class="masthead-eyebrow-row">
+          <span class="ornament-line"></span>
+          <span id="edition-display" class="edition-label">The Annual Edition</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <div class="wax-seal" aria-label="Year badge">
+          <span id="year-display">2026</span>
+        </div>
+
+        <h1 id="title-display" class="masthead-title">Our Year in Review</h1>
+        <p id="subtitle-display" class="masthead-subtitle">
+          Warmest wishes for a joyful Christmas and a bright New Year
+        </p>
+
+        <!-- Edit-mode header metadata fields -->
+        <div id="hero-editor-fields" class="editor-panel hidden">
+          <div class="editor-grid-3">
+            <label class="field-group">
+              <span>Edition Label</span>
+              <input type="text" id="input-edition" placeholder="The Annual Edition" />
+            </label>
+            <label class="field-group">
+              <span>Year</span>
+              <input type="text" id="input-year" placeholder="2026" maxlength="10" />
+            </label>
+            <label class="field-group">
+              <span>Newsletter Title</span>
+              <input type="text" id="input-title" placeholder="Our Year in Review" />
+            </label>
+          </div>
+          <label class="field-group">
+            <span>Subtitle</span>
+            <input type="text" id="input-subtitle" placeholder="Warmest wishes for Christmas &amp; the New Year" />
+          </label>
+        </div>
+
+        <!-- Optional Cover / Hero Photo -->
+        <div id="hero-photo-section" class="hero-photo-section"></div>
+
+        <!-- Editorial Intro Letter -->
+        <section class="intro-letter" aria-label="Welcome letter">
+          <div class="holly-divider" aria-hidden="true">
+            <svg viewBox="0 0 120 20" width="120" height="20" fill="none">
+              <line x1="0" y1="10" x2="42" y2="10" stroke="#C59B43" stroke-width="0.9" />
+              <path d="M60 3L62.5 8L68 10L62.5 12L60 17L57.5 12L52 10L57.5 8L60 3Z" fill="#C59B43" />
+              <circle cx="48" cy="10" r="1.8" fill="#C59B43" />
+              <circle cx="72" cy="10" r="1.8" fill="#C59B43" />
+              <line x1="78" y1="10" x2="120" y2="10" stroke="#C59B43" stroke-width="0.9" />
+            </svg>
+          </div>
+
+          <div id="intro-view" class="intro-view">
+            <h2 id="intro-heading-display" class="intro-heading">Dear Friends &amp; Family,</h2>
+            <div id="intro-text-display" class="intro-text"></div>
+          </div>
+
+          <div id="intro-editor" class="editor-panel hidden">
+            <label class="field-group">
+              <span>Greeting Line</span>
+              <input type="text" id="input-intro-heading" placeholder="Dear Friends &amp; Family," />
+            </label>
+            <label class="field-group">
+              <span>Opening Message</span>
+              <textarea id="input-intro-text" rows="3" placeholder="Write a warm opening note about the year..."></textarea>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky 12-Month Navigation Ribbon -->
+  <nav class="month-ribbon" id="month-ribbon" aria-label="Jump to month">
+    <div class="month-ribbon-inner" id="month-nav-list"></div>
+  </nav>
+
+  <!-- Monthly Chapters -->
+  <main class="newsletter-main" id="months-container"></main>
+
+  <!-- Warm Closing Sign-Off -->
+  <section class="signoff-section" id="signoff-section" aria-label="Season's greetings sign-off">
+    <div class="signoff-card">
+      <div class="holly-divider" aria-hidden="true">
+        <svg viewBox="0 0 120 20" width="120" height="20" fill="none">
+          <line x1="0" y1="10" x2="42" y2="10" stroke="#C59B43" stroke-width="0.9" />
+          <path d="M60 3L62.5 8L68 10L62.5 12L60 17L57.5 12L52 10L57.5 8L60 3Z" fill="#C59B43" />
+          <circle cx="48" cy="10" r="1.8" fill="#8E2424" />
+          <circle cx="72" cy="10" r="1.8" fill="#8E2424" />
+          <line x1="78" y1="10" x2="120" y2="10" stroke="#C59B43" stroke-width="0.9" />
+        </svg>
+      </div>
+
+      <div id="signoff-view">
+        <h2 id="signoff-heading-display" class="signoff-heading">Merry Christmas &amp; Happy New Year</h2>
+        <div id="signoff-text-display" class="signoff-text"></div>
+        <p id="signoff-signature-display" class="signoff-signature"></p>
+      </div>
+
+      <div id="signoff-editor" class="editor-panel hidden">
+        <label class="field-group">
+          <span>Closing Headline</span>
+          <input type="text" id="input-signoff-heading" placeholder="Merry Christmas &amp; Happy New Year" />
+        </label>
+        <label class="field-group">
+          <span>Closing Note</span>
+          <textarea id="input-signoff-text" rows="3" placeholder="Sending all our love..."></textarea>
+        </label>
+        <label class="field-group">
+          <span>Signature</span>
+          <input type="text" id="input-signoff-signature" placeholder="With love, Tim &amp; Family" />
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <p id="footer-copy">Christmas Newsletter · 2026</p>
+    <a href="#top" class="back-to-top">Back to top ↑</a>
+  </footer>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo">×</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-meta">
+        <span id="lightbox-month" class="lightbox-month"></span>
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

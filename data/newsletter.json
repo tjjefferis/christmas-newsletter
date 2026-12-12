@@ -1,0 +1,134 @@
+{
+  "year": "2026",
+  "editionLabel": "The Annual Edition",
+  "title": "Our Year in Review",
+  "subtitle": "Warmest wishes for a joyful Christmas and a bright New Year",
+  "introHeading": "Dear Friends & Family,",
+  "introText": "Another year has flown by! Grab a mince pie and a warm drink, and take a scroll through the highlights, adventures, and everyday moments that made 2026 special for us.",
+  "signOffHeading": "Merry Christmas & Happy New Year",
+  "signOffText": "Sending all our love from our home to yours. We hope to see you soon in 2027!",
+  "signOffSignature": "With love, Tim & Family",
+  "heroPhoto": null,
+  "months": [
+    {
+      "id": "01-january",
+      "number": "01",
+      "roman": "I",
+      "name": "January",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "02-february",
+      "number": "02",
+      "roman": "II",
+      "name": "February",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "03-march",
+      "number": "03",
+      "roman": "III",
+      "name": "March",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "04-april",
+      "number": "04",
+      "roman": "IV",
+      "name": "April",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "05-may",
+      "number": "05",
+      "roman": "V",
+      "name": "May",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "06-june",
+      "number": "06",
+      "roman": "VI",
+      "name": "June",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "07-july",
+      "number": "07",
+      "roman": "VII",
+      "name": "July",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "08-august",
+      "number": "08",
+      "roman": "VIII",
+      "name": "August",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "09-september",
+      "number": "09",
+      "roman": "IX",
+      "name": "September",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "10-october",
+      "number": "10",
+      "roman": "X",
+      "name": "October",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "11-november",
+      "number": "11",
+      "roman": "XI",
+      "name": "November",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    },
+    {
+      "id": "12-december",
+      "number": "12",
+      "roman": "XII",
+      "name": "December",
+      "headline": "",
+      "location": "",
+      "story": "",
+      "photos": []
+    }
+  ]
+}
