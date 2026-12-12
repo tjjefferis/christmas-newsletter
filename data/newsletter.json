@@ -2,7 +2,7 @@
   "year": "2026",
   "editionLabel": "The Annual Edition",
   "title": "Our Year in Review",
-  "subtitle": "Warmest wishes for a joyful Christmas and a bright New Year",
+  "subtitle": "Warmest wishes for a joyful Christmas and a propserous and fulfilling New Year!",
   "introHeading": "Dear Friends & Family,",
   "introText": "Another year has flown by. Grab a mince pie and a warm drink, and take a scroll through the highlights, adventures, and everyday moments that made 2026 special for us.",
   "signOffHeading": "Merry Christmas & Happy New Year",
@@ -21,7 +21,7 @@
       "name": "January",
       "headline": "",
       "location": "",
-      "story": "",
+      "story": "test",
       "photos": [
         {
           "id": "51956dec61",
